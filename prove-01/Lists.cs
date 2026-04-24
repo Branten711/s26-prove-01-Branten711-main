@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace prove_01;
 
 public class Lists
@@ -10,8 +12,14 @@ public class Lists
     /// <returns>array of doubles that are the multiples of the supplied number</returns>
     public static double[] MultiplesOf(double number, int length)
     {
-        // TODO Problem 1 Start (don't forget to fill out the 01-prove-response.docx)
-        return new double[0]; // replace this return statement with your own
+        double[] multiples = new double[length];
+        multiples[0] = number;
+        for (int i = 1; i < length; i++)
+        {
+            double multiple = multiples[i - 1] + number;
+            multiples[i] = multiple;
+        }
+        return multiples; 
     }
     
     /// <summary>
@@ -24,6 +32,15 @@ public class Lists
     /// </summary>
     public static void RotateListRight(List<int> data, int amount)
     {
+        
+        List<int> firstHalf = data.GetRange(0, data.Count - amount);// This grabs the first part of the list to add to the secod half
+        List<int> secondHalf = data.GetRange(data.Count - amount, amount); // This grabs the last part to shift to the front
+        data.Clear();
+        data.AddRange(secondHalf);
+        data.AddRange(firstHalf);
+        
+        
+
         // TODO Problem 2 Start (don't forget to fill out the 01-prove-response.docx)
     }
 }
